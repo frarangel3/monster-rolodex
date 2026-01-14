@@ -1,13 +1,22 @@
+import { useState, useEffect } from 'react';
 import './App.css';
-const Card = () => {
-	return <div>name</div>
-};
+import CardList from './components/card-list/card-list.component'
+
+
 
 const App = () => {
+	const [monsters, setMonsters] = useState([]);
+	console.log(monsters);
+
+	useEffect(() => {
+		fetch('https://jsonplaceholder.typicode.com/users')
+			.then((response) => response.json())
+			.then((data) => setMonsters(data));
+	}, []);
+
 	return (
 		<>
-			<Card></Card>
-			<Card></Card>
+			<CardList monsters= {monsters}/>
 		</>
 	);
 };
